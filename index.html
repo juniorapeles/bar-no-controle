@@ -23,7 +23,7 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--azulejo);color:var(--tinta);font:400 19px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif}
 h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
-h1{font-size:clamp(40px,6vw,66px)}
+h1{font-size:clamp(38px,4.6vw,58px)}
 h2{font-size:clamp(32px,4.5vw,44px)}
 h3{font-size:25px}
 p{margin:0}
@@ -46,9 +46,10 @@ nav{display:flex;gap:4px;align-items:center}
 @media (min-width:760px){.menu{display:inline-flex}}
 
 .topo{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center;padding-top:20px}
-@media (min-width:900px){.topo{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:56px}}
+@media (min-width:900px){.topo{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px}}
 .topo h1{text-wrap:balance}
 .sub{font-size:21px;max-width:34ch}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--garrafa);border:3px solid var(--tinta);border-radius:16px}
 
 .cartao{background:#FFFFFF;color:var(--tinta);border:3px solid var(--tinta);border-radius:20px;padding:16px;box-shadow:0 8px 0 var(--tinta);display:flex;flex-direction:column;gap:14px;min-width:0}
 .cartao h2{font-size:27px}
@@ -124,6 +125,14 @@ details p{padding:0 18px 18px}
 <a class="botao forte" style="align-self:flex-start" href="https://wa.me/5511974717097?text=Oi%2C%20Eli!%20Tenho%20um%20bar%20e%20quero%20organizar%3A%20" target="_blank" rel="noopener">Chamar no WhatsApp</a>
 </div>
 
+<video controls playsinline preload="none" poster="video.jpg" width="1280" height="720" aria-label="Vídeo de apresentação: fiado anotado no bar">
+<source src="video.mp4" type="video/mp4">
+</video>
+</div>
+</section>
+
+<section id="teste">
+<div class="wrap" style="max-width:560px">
 <div class="cartao" id="fiado">
 <h2>Teste aqui o fiado</h2>
 <p class="rotulo" id="r1">1. Toque no freguês</p>
