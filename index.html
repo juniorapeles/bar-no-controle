@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiado anotado em dois toques | Eli Junior</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Fiado, estoque e o dinheiro da noite no celular, sem caderninho. Para donos de bar.">
+<link rel="canonical" href="https://juniorapeles.github.io/bar-no-controle/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://juniorapeles.github.io/bar-no-controle/">
+<meta property="og:title" content="Fiado anotado em dois toques.">
+<meta property="og:description" content="Fiado, estoque e o dinheiro da noite no celular, sem caderninho. Para donos de bar.">
+<meta property="og:image" content="https://juniorapeles.github.io/bar-no-controle/previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#0E4A32">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--cerveja:#F7B500;--garrafa:#0E4A32;--azulejo:#FBFAF4;--tinta:#1B1B16;--fraco:#47483F;--rejunte:#D9D6C7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--azulejo);color:var(--tinta);font:400 19px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
+h1{font-size:clamp(40px,6vw,66px)}
+h2{font-size:clamp(32px,4.5vw,44px)}
+h3{font-size:25px}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(40px,6vw,80px) 20px}
+.pilha{display:flex;flex-direction:column;gap:20px;min-width:0}
+.azulejos{background-image:linear-gradient(var(--rejunte) 2px,transparent 2px),linear-gradient(90deg,var(--rejunte) 2px,transparent 2px);background-size:56px 56px}
+.verde{background:var(--garrafa);color:var(--azulejo)}
+.amarelo{background:var(--cerveja)}
+.botao,button{min-height:56px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 20px;border:3px solid var(--tinta);border-radius:14px;background:#FFFFFF;color:var(--tinta);font:700 19px/1.2 'Atkinson Hyperlegible',system-ui,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid #1D4ED8;outline-offset:3px}
+.verde :focus-visible{outline-color:var(--cerveja)}
+.botao.forte{background:var(--cerveja)}
+.botao.escuro{background:var(--garrafa);color:var(--azulejo);border-color:var(--garrafa)}
+
+header.wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.marca{display:flex;align-items:center;gap:10px;font:800 24px 'Bricolage Grotesque',system-ui,sans-serif}
+nav{display:flex;gap:4px;align-items:center}
+.menu{display:none;min-height:48px;align-items:center;padding:0 14px;color:var(--tinta);font-weight:700;text-decoration:none}
+.menu:hover{text-decoration:underline}
+@media (min-width:760px){.menu{display:inline-flex}}
+
+.topo{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center;padding-top:20px}
+@media (min-width:900px){.topo{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:56px}}
+.topo h1{text-wrap:balance}
+.sub{font-size:21px;max-width:34ch}
+
+.cartao{background:#FFFFFF;color:var(--tinta);border:3px solid var(--tinta);border-radius:20px;padding:16px;box-shadow:0 8px 0 var(--tinta);display:flex;flex-direction:column;gap:14px;min-width:0}
+.cartao h2{font-size:27px}
+.rotulo{font-weight:700}
+.fregueses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fregueses button{flex-direction:column;gap:2px;padding:8px 4px;min-height:68px}
+.fregueses small{font-size:16px;font-weight:400}
+.fregueses button[aria-pressed="true"]{background:var(--garrafa);border-color:var(--garrafa);color:var(--azulejo)}
+.itens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.itens button{background:var(--cerveja);flex-direction:column;gap:0;min-height:72px}
+.itens small{font-size:17px;font-weight:400}
+button:active{transform:translateY(2px)}
+button:disabled{opacity:.45;cursor:default}
+.conta{border:2px dashed var(--fraco);border-radius:12px;padding:12px 14px;background:var(--azulejo)}
+.total{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.total strong{font:800 38px/1.1 'Bricolage Grotesque',system-ui,sans-serif}
+.lista{margin:6px 0 0;padding:0;list-style:none;color:var(--fraco)}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.recado{background:#E3F4D7;border-radius:14px 14px 14px 2px;padding:14px}
+.nota{font-size:16px;color:var(--fraco)}
+
+.noite{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:28px}
+@media (min-width:820px){.noite{grid-template-columns:repeat(2,minmax(0,1fr))}}
+label{display:flex;flex-direction:column;gap:4px;font-weight:700}
+.campo{display:flex;align-items:center;gap:8px;border:3px solid var(--tinta);border-radius:14px;padding:0 14px;background:#FFFFFF}
+.campo:focus-within{outline:4px solid #1D4ED8;outline-offset:3px}
+.campo input{width:100%;min-width:0;min-height:56px;border:0;outline:0;background:transparent;font:700 24px 'Atkinson Hyperlegible',system-ui,sans-serif;color:var(--tinta)}
+.resultados{margin:0;display:flex;flex-direction:column;gap:12px}
+.resultados div{border-radius:14px;padding:14px 18px;background:var(--azulejo);border:3px solid var(--tinta)}
+.resultados div.destaque{background:var(--cerveja)}
+.resultados dt{font-weight:700}
+.resultados dd{margin:0;font:800 40px/1.15 'Bricolage Grotesque',system-ui,sans-serif;overflow-wrap:anywhere}
+
+.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.bloco{border:3px solid var(--tinta);border-radius:18px;background:#FFFFFF;padding:22px;display:flex;flex-direction:column;gap:8px}
+.passos{list-style:none;margin:0;padding:0}
+.num{width:48px;height:48px;border-radius:50%;background:var(--cerveja);border:3px solid var(--tinta);display:flex;align-items:center;justify-content:center;font-weight:700}
+
+.quem{display:flex;align-items:center;gap:16px}
+.quem{font-size:18px}
+.quem p:last-child{white-space:nowrap}
+.quem img{width:84px;height:84px;flex:none;border-radius:50%;object-fit:cover;object-position:center 20%;border:4px solid var(--cerveja)}
+.contatos{display:flex;flex-wrap:wrap;gap:10px}
+
+details{background:#FFFFFF;border:3px solid var(--tinta);border-radius:14px}
+summary{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;cursor:pointer;font-weight:700;font-size:21px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:32px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 18px 18px}
+.fim{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.fim .botao{width:100%;max-width:420px;min-height:64px;font-size:22px;border-color:var(--cerveja)}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+<span class="marca"><img src="favicon.svg" alt="" width="40" height="40">Eli Junior</span>
+<nav aria-label="Principal">
+<a class="menu" href="#resolvo">O que resolvo</a>
+<a class="menu" href="#noite">Fechar a noite</a>
+<a class="menu" href="#perguntas">Perguntas</a>
+<a class="botao escuro" href="#conversa">Conversar</a>
+</nav>
+</header>
+
+<main>
+<section class="azulejos">
+<div class="wrap topo">
+<div class="pilha">
+<h1>Fiado anotado em dois toques.</h1>
+<p class="sub">Fiado, estoque e o dinheiro da noite no celular, sem caderninho.</p>
+<a class="botao forte" style="align-self:flex-start" href="https://wa.me/5511974717097?text=Oi%2C%20Eli!%20Tenho%20um%20bar%20e%20quero%20organizar%3A%20" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+</div>
+
+<div class="cartao" id="fiado">
+<h2>Teste aqui o fiado</h2>
+<p class="rotulo" id="r1">1. Toque no freguês</p>
+<div class="fregueses" role="group" aria-labelledby="r1"></div>
+<p class="rotulo" id="r2">2. Toque no que pegou</p>
+<div class="itens" role="group" aria-labelledby="r2"></div>
+<div class="conta" aria-live="polite">
+<div class="total"><span id="dono"></span><strong id="total"></strong></div>
+<ul class="lista" id="lista"></ul>
+</div>
+<div class="par">
+<button type="button" id="desfazer">Desfazer</button>
+<button type="button" id="pagou">Pagou</button>
+</div>
+<button type="button" id="lembrar">Lembrar com educação</button>
+<p class="recado" id="recado" aria-live="polite" hidden></p>
+<p class="nota">Nomes e valores de exemplo. Nada é enviado nem salvo.</p>
+</div>
+</div>
+</section>
+
+<section id="noite" class="verde">
+<div class="wrap">
+<h2>Fechar a noite</h2>
+<p style="margin-top:8px">Coloque os valores e veja a conta.</p>
+<div class="noite">
+<form class="cartao" id="fNoite" autocomplete="off">
+<label>Dinheiro<span class="campo">R$<input id="nDinheiro" inputmode="decimal" value="420"></span></label>
+<label>Pix<span class="campo">R$<input id="nPix" inputmode="decimal" value="680"></span></label>
+<label>Fiado<span class="campo">R$<input id="nFiado" inputmode="decimal" value="150"></span></label>
+<label>Quanto gastou nos produtos vendidos<span class="campo">R$<input id="nGasto" inputmode="decimal" value="700"></span></label>
+<p class="nota">Valores de exemplo. Nada é enviado nem salvo.</p>
+</form>
+<div class="cartao">
+<dl class="resultados" aria-live="polite">
+<div><dt>Vendeu</dt><dd id="vendeu"></dd></div>
+<div class="destaque"><dt id="rSobrou">Sobrou</dt><dd id="sobrou"></dd></div>
+<div><dt>Falta receber</dt><dd id="falta"></dd></div>
+</dl>
+<p class="nota">“Sobrou” é o que vendeu menos o gasto com os produtos. O fiado entra nessa conta, mesmo sem ter sido pago.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="resolvo" class="azulejos">
+<div class="wrap pilha">
+<h2>O que resolvo</h2>
+<div class="tres">
+<div class="bloco"><h3>Fiado</h3><p>Ver quem deve e quanto, sem folhear caderninho.</p></div>
+<div class="bloco"><h3>Cerveja que acaba</h3><p>Saber o que está acabando antes de faltar na geladeira.</p></div>
+<div class="bloco"><h3>Dinheiro da noite</h3><p>Fechar sabendo quanto vendeu, sobrou e falta receber.</p></div>
+</div>
+</div>
+</section>
+
+<section id="como" class="amarelo">
+<div class="wrap pilha">
+<h2>Como trabalho</h2>
+<ol class="tres passos">
+<li class="bloco"><span class="num">1</span><h3>Conversa</h3><p>Você conta como é o bar. A gente escolhe um problema só.</p></li>
+<li class="bloco"><span class="num">2</span><h3>Teste</h3><p>Você vê funcionando com nomes e valores inventados.</p></li>
+<li class="bloco"><span class="num">3</span><h3>No balcão</h3><p>Suas contas de verdade só entram com o seu ok.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="verde">
+<div class="wrap pilha" style="max-width:760px">
+<h2>Quem faz</h2>
+<div class="quem">
+<img src="eli.jpg" alt="Foto de Eli Francisco Apeles Junior" width="400" height="408" loading="lazy">
+<div style="min-width:0">
+<p><strong>Eli Francisco Apeles Junior</strong></p>
+<p>CNPJ 57.080.565/0001-43</p>
+</div>
+</div>
+<p>Sou desenvolvedor. Entendo como o seu bar funciona e faço o que você precisa. Você fala direto com quem faz.</p>
+<div class="contatos">
+<a class="botao" href="https://wa.me/5511974717097?text=Oi%2C%20Eli!%20Tenho%20um%20bar%20e%20quero%20organizar%3A%20" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M8.4 7.2c.4-.4 1-.3 1.2.2l.9 2.1-.8 1.1c.9 1.8 2.3 3.1 4.1 3.9l.9-1.1 2.1 1c.4.2.4.8.1 1.4-.7 1.1-2 1.5-3.4 1.1-3-.9-5.4-3.3-6.3-6.3-.3-1.3.1-2.5 1.2-3.4z"/></svg>WhatsApp</a>
+<a class="botao" href="mailto:elijunior.apeles2005@gmail.com"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M2 8l4 3v9H3a1 1 0 0 1-1-1z"/><path fill="#34A853" d="M22 8l-4 3v9h3a1 1 0 0 0 1-1z"/><path fill="#EA4335" d="M6 11V6.5l6 4.5 6-4.5V11l-6 4.5z"/><path fill="#C5221F" d="M2 8V6.2C2 4.4 4.1 3.4 5.5 4.5l.5.4V11z"/><path fill="#FBBC04" d="M22 8V6.2c0-1.8-2.1-2.8-3.5-1.7l-.5.4V11z"/></svg>Gmail</a>
+<a class="botao" href="https://www.linkedin.com/in/develi/" target="_blank" rel="noopener me"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M5 9.5h3V19H5zM6.5 4.8a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10 9.5h2.9v1.3c.5-.9 1.6-1.5 3-1.5 2.4 0 3.1 1.5 3.1 3.9V19h-3v-5.2c0-1.2-.3-2-1.4-2-1.2 0-1.6.9-1.6 2.1V19h-3z"/></svg>LinkedIn</a>
+</div>
+</div>
+</section>
+
+<section id="dados">
+<div class="wrap pilha" style="max-width:760px">
+<h2>Suas contas são assunto seu</h2>
+<p>Antes de começar, a gente combina e deixa por escrito onde as contas ficam, quem pode ver, como tirar o meu acesso e quando apagar.</p>
+</div>
+</section>
+
+<section id="perguntas" class="azulejos">
+<div class="wrap pilha" style="max-width:760px">
+<h2>Perguntas</h2>
+<details><summary>Quanto custa?</summary><p>Depende do que o seu bar precisa. Você recebe o valor e o prazo por escrito antes de decidir.</p></details>
+<details><summary>Funciona sem internet?</summary><p>Isso é combinado no projeto. Me conte como é o sinal no seu bar.</p></details>
+<details><summary>É difícil de usar?</summary><p>A ideia é ser simples como o teste desta página: botão grande e poucos toques. Você experimenta antes.</p></details>
+<details><summary>Quem vê minhas contas?</summary><p>Você decide quem vê, e isso fica por escrito. O que você digita nesta página não é enviado nem salvo.</p></details>
+</div>
+</section>
+
+<section id="conversa" class="verde">
+<div class="wrap fim">
+<h2>O que mais dá dor de cabeça no seu bar?</h2>
+<a class="botao forte" href="https://wa.me/5511974717097?text=Oi%2C%20Eli!%20Tenho%20um%20bar%20e%20quero%20organizar%3A%20" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+<p>WhatsApp (11) 97471-7097</p>
+</div>
+</section>
+</main>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const brl = centavos => (centavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const el = (tag, texto) => { const e = document.createElement(tag); e.textContent = texto; return e; };
+
+const fregueses = ['João', 'Marta', 'Seu Luiz'];
+const itens = [['Cerveja', 800], ['Dose', 600], ['Espetinho', 1000], ['Porção', 2500]];
+const contas = fregueses.map(() => []);
+const historico = [];
+let atual = 0;
+const soma = conta => conta.reduce((t, i) => t + itens[i][1], 0);
+
+const botoesF = fregueses.map((nome, f) => {
+  const b = el('button', ''); b.type = 'button'; b.append(el('span', nome), el('small', ''));
+  b.onclick = () => { atual = f; $('recado').hidden = true; desenha(); };
+  document.querySelector('.fregueses').append(b); return b;
+});
+itens.forEach(([nome, preco], i) => {
+  const b = el('button', ''); b.type = 'button'; b.append(el('span', nome), el('small', brl(preco)));
+  b.onclick = () => muda([...contas[atual], i]);
+  document.querySelector('.itens').append(b);
+});
+const muda = nova => { historico.push([atual, contas[atual]]); contas[atual] = nova; $('recado').hidden = true; desenha(); };
+const desenha = () => {
+  botoesF.forEach((b, f) => { b.setAttribute('aria-pressed', f === atual); b.querySelector('small').textContent = brl(soma(contas[f])); });
+  const conta = contas[atual];
+  $('dono').textContent = `Conta de ${fregueses[atual]}`;
+  $('total').textContent = brl(soma(conta));
+  $('lista').replaceChildren(...itens.map(([nome], i) => [conta.filter(x => x === i).length, nome])
+    .filter(([n]) => n).map(([n, nome]) => el('li', `${n} × ${nome}`)));
+  $('desfazer').disabled = !historico.length;
+  $('pagou').disabled = $('lembrar').disabled = !conta.length;
+};
+$('desfazer').onclick = () => { const [f, antes] = historico.pop(); atual = f; contas[f] = antes; $('recado').hidden = true; desenha(); };
+$('pagou').onclick = () => muda([]);
+$('lembrar').onclick = () => {
+  $('recado').textContent = `Oi, ${fregueses[atual]}! Tudo bem? Só lembrando, com carinho: sua conta aqui no bar está em ${brl(soma(contas[atual]))}. Quando puder, passa aqui. Obrigado!`;
+  $('recado').hidden = false;
+};
+desenha();
+
+// aceita "1.250,50", "1250,50", "1.250" e "12.50"
+const centavos = id => {
+  let t = $(id).value.replace(/[^\d.,]/g, '');
+  if (t.includes(',') || /^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '').replace(',', '.');
+  return Math.round((parseFloat(t) || 0) * 100);
+};
+const noite = () => {
+  const vendeu = centavos('nDinheiro') + centavos('nPix') + centavos('nFiado');
+  const sobrou = vendeu - centavos('nGasto');
+  $('vendeu').textContent = brl(vendeu);
+  $('rSobrou').textContent = sobrou < 0 ? 'Faltou' : 'Sobrou';
+  $('sobrou').textContent = brl(Math.abs(sobrou));
+  $('falta').textContent = brl(centavos('nFiado'));
+};
+$('fNoite').addEventListener('input', noite);
+$('fNoite').addEventListener('submit', e => e.preventDefault());
+noite();
+})();
+</script>
+</body>
+</html>
